@@ -1,0 +1,115 @@
+// 簡化版本示例資料：Yaskawa GA700、TECO E510、Parker 6500D+
+
+const INVERTERS = [
+  {
+    brand: "Yaskawa",
+    series: "GA700",
+    model: "GA700",
+    type: "AC Drive",
+    power: {
+      voltage: ["200V", "400V", "600V"],
+      phase: "3 phase",
+      powerRange: "0.4kW - 630kW"
+    },
+    controlModes: ["V/F Control", "Open Loop Vector", "Closed Loop Vector"],
+    communication: ["Modbus", "EtherNet/IP", "PROFINET", "DeviceNet"],
+    motorTerminals: [
+      { terminal: "U", name: { en: "Motor phase U", zh_tw: "馬達U相" }, description: { en: "Motor output terminal U", zh_tw: "變頻器輸出U相" } },
+      { terminal: "V", name: { en: "Motor phase V", zh_tw: "馬達V相" } },
+      { terminal: "W", name: { en: "Motor phase W", zh_tw: "馬達W相" } },
+      { terminal: "PE", name: { en: "Ground", zh_tw: "接地" } }
+    ],
+    controlTerminals: [
+      { terminal: "S1", function: { en: "Forward run", zh_tw: "正轉運行" } },
+      { terminal: "S2", function: { en: "Reverse run", zh_tw: "反轉運行" } },
+      { terminal: "S3", function: { en: "External fault", zh_tw: "外部故障" } },
+      { terminal: "S4", function: { en: "Reset", zh_tw: "故障復位" } },
+      { terminal: "A1", function: { en: "Speed reference", zh_tw: "速度指令" } },
+      { terminal: "A2", function: { en: "Torque reference", zh_tw: "扭矩指令" } }
+    ],
+    parameterGroups: [
+      { group: "A", name: { en: "Basic parameters", zh_tw: "基本參數" } },
+      { group: "C", name: { en: "Acceleration parameters", zh_tw: "加減速參數" } },
+      { group: "E", name: { en: "Motor parameters", zh_tw: "馬達參數" } }
+    ],
+    parameters: [
+      { code: "A1-02", name: { en: "Control Method", zh_tw: "控制模式" }, description: { en: "Select control mode", zh_tw: "選擇變頻器控制方式" } },
+      { code: "C1-01", name: { en: "Acceleration Time", zh_tw: "加速時間" }, description: { en: "Motor acceleration ramp time", zh_tw: "馬達加速時間" } },
+      { code: "C1-02", name: { en: "Deceleration Time", zh_tw: "減速時間" }, description: { en: "Motor deceleration ramp time", zh_tw: "馬達減速時間" } }
+    ],
+    faultCodes: [
+      { code: "oC", name: { en: "Overcurrent", zh_tw: "過電流" } },
+      { code: "oV", name: { en: "Overvoltage", zh_tw: "過電壓" } },
+      { code: "UV", name: { en: "Undervoltage", zh_tw: "欠壓" } },
+      { code: "oH", name: { en: "Overheat", zh_tw: "過熱" } }
+    ],
+    features: ["Auto tuning", "Energy saving", "Safety STO"]
+  },
+  {
+    brand: "TECO",
+    series: "E510",
+    model: "E510",
+    type: "AC Drive",
+    power: { voltage: ["220V", "380V"], phase: "1/3 phase", powerRange: "0.4kW - 22kW" },
+    controlModes: ["V/F", "Sensorless Vector"],
+    communication: ["RS485 Modbus"],
+    motorTerminals: [
+      { terminal: "U", name: { en: "Motor phase U", zh_tw: "馬達U相" } },
+      { terminal: "V", name: { en: "Motor phase V", zh_tw: "馬達V相" } },
+      { terminal: "W", name: { en: "Motor phase W", zh_tw: "馬達W相" } }
+    ],
+    controlTerminals: [
+      { terminal: "MI1", function: { en: "Run command", zh_tw: "運行指令" } },
+      { terminal: "MI2", function: { en: "Reverse", zh_tw: "反轉" } },
+      { terminal: "MI3", function: { en: "Fault reset", zh_tw: "故障復位" } },
+      { terminal: "AI1", function: { en: "Speed reference", zh_tw: "速度指令" } },
+      { terminal: "AO1", function: { en: "Frequency output", zh_tw: "頻率輸出" } }
+    ],
+    parameters: [
+      { code: "01-09", name: { en: "Acceleration time", zh_tw: "加速時間" } },
+      { code: "01-10", name: { en: "Deceleration time", zh_tw: "減速時間" } },
+      { code: "02-00", name: { en: "Motor rated voltage", zh_tw: "馬達額定電壓" } },
+      { code: "02-01", name: { en: "Motor rated current", zh_tw: "馬達額定電流" } }
+    ],
+    faultCodes: [
+      { code: "OC", name: { en: "Overcurrent", zh_tw: "過電流" } },
+      { code: "OV", name: { en: "Overvoltage", zh_tw: "過電壓" } },
+      { code: "OH", name: { en: "Overheat", zh_tw: "過熱" } }
+    ],
+    features: ["Compact size", "Built in PID", "Energy saving"]
+  },
+  {
+    brand: "Parker",
+    series: "6500D+",
+    model: "6500D+",
+    type: "DC Drive",
+    power: { voltage: ["220V", "400V", "500V", "690V"], current: "35-2700A" },
+    motorTerminals: [
+      { terminal: "A1", name: { en: "Armature +", zh_tw: "電樞正極" } },
+      { terminal: "A2", name: { en: "Armature -", zh_tw: "電樞負極" } },
+      { terminal: "F1", name: { en: "Field +", zh_tw: "磁場正極" } },
+      { terminal: "F2", name: { en: "Field -", zh_tw: "磁場負極" } }
+    ],
+    controlTerminals: [
+      { terminal: "DI1", function: { en: "Start", zh_tw: "啟動" } },
+      { terminal: "DI2", function: { en: "Stop", zh_tw: "停止" } },
+      { terminal: "DI3", function: { en: "Reverse", zh_tw: "反轉" } },
+      { terminal: "DI4", function: { en: "Reset", zh_tw: "復位" } },
+      { terminal: "AI1", function: { en: "Speed reference", zh_tw: "速度指令" } },
+      { terminal: "AI2", function: { en: "Torque reference", zh_tw: "扭矩指令" } }
+    ],
+    parameters: [
+      { code: "12.01", name: { en: "Motor current", zh_tw: "馬達電流" }, description: { en: "Rated motor current", zh_tw: "馬達額定電流" } },
+      { code: "27.01", name: { en: "Max speed", zh_tw: "最大速度" } },
+      { code: "27.03", name: { en: "Acceleration limit", zh_tw: "加速時間" } },
+      { code: "27.04", name: { en: "Deceleration limit", zh_tw: "減速時間" } }
+    ],
+    faultCodes: [
+      { code: "OC", name: { en: "Overcurrent", zh_tw: "過電流" } },
+      { code: "OV", name: { en: "Overvoltage", zh_tw: "過電壓" } },
+      { code: "OH", name: { en: "Overheat", zh_tw: "過熱" } }
+    ],
+    features: ["High torque", "DC motor control", "Programmable Function Block"]
+  }
+];
+

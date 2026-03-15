@@ -1,0 +1,91 @@
+// 單一變頻器詳情頁
+
+let currentInverter = null;
+
+function renderFullInverter(inv) {
+  currentInverter = inv;
+
+  let html = `
+    <div class="inv-header">
+      <div>
+        <h1 class="inv-title">${inv.brand} ${inv.model}</h1>
+        <div class="inv-series">${inv.series || ""}</div>
+      </div>
+      <div>
+        <span class="badge">${inv.type || ""}</span>
+      </div>
+    </div>
+  `;
+
+  if (inv.parameters && inv.parameters.length) {
+    html += `<div class="section"><h3>${currentLanguage === "zh_tw" ? "參數設定" : "Parameters"}</h3>`;
+    html += inv.parameters
+      .map(
+        p => `
+        <div class="param">
+          <h4>${p.code}</h4>
+          <p>${tText(p.name)}</p>
+          <small>${tText(p.description)}</small>
+        </div>`
+      )
+      .join("");
+    html += `</div>`;
+  }
+
+  if (inv.motorTerminals && inv.motorTerminals.length) {
+    html += `<div class="section"><h3>${currentLanguage === "zh_tw" ? "馬達端子" : "Motor terminals"}</h3><ul class="terminal-list">`;
+    inv.motorTerminals.forEach(t => {
+      html += `<li><strong>${t.terminal}</strong> - ${tText(t.name)}</li>`;
+    });
+    html += `</ul></div>`;
+  }
+
+  if (inv.controlTerminals && inv.controlTerminals.length) {
+    html += `<div class="section"><h3>${currentLanguage === "zh_tw" ? "控制端子" : "Control terminals"}</h3><ul class="terminal-list">`;
+    inv.controlTerminals.forEach(t => {
+      html += `<li><strong>${t.terminal}</strong> - ${tText(t.function)}</li>`;
+    });
+    html += `</ul></div>`;
+  }
+
+  if (inv.faultCodes && inv.faultCodes.length) {
+    html += `<div class="section"><h3>${currentLanguage === "zh_tw" ? "故障碼" : "Fault codes"}</h3><ul class="fault-list">`;
+    inv.faultCodes.forEach(f => {
+      html += `<li><strong>${f.code}</strong> - ${tText(f.name)}</li>`;
+    });
+    html += `</ul></div>`;
+  }
+
+  if (inv.features && inv.features.length) {
+    html += `<div class="section"><h3>${currentLanguage === "zh_tw" ? "主要特點" : "Main features"}</h3><ul class="feature-list">`;
+    inv.features.forEach(feat => {
+      html += `<li>${feat}</li>`;
+    });
+    html += `</ul></div>`;
+  }
+
+  document.getElementById("app").innerHTML = html;
+}
+
+function rerenderCurrentView() {
+  if (currentInverter) renderFullInverter(currentInverter);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initLanguage();
+  const params = new URLSearchParams(window.location.search);
+  const brand = params.get("brand");
+  const model = params.get("model");
+  const inv =
+    INVERTERS.find(i => i.brand === brand && i.model === model) || INVERTERS[0];
+
+  if (inv) {
+    renderFullInverter(inv);
+  } else {
+    document.getElementById("app").textContent =
+      currentLanguage === "zh_tw"
+        ? "找不到指定的變頻器資料。"
+        : "Inverter not found.";
+  }
+});
+

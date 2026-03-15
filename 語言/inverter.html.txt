@@ -1,0 +1,29 @@
+// 多語言核心：目前支援 English / 繁體中文
+
+let currentLanguage = "zh_tw"; // 預設繁體中文
+
+function tText(value) {
+  if (typeof value === "string") return value;
+  if (!value || typeof value !== "object") return "";
+  return value[currentLanguage] || value.en || "";
+}
+
+function setLanguage(lang) {
+  currentLanguage = lang === "zh_tw" ? "zh_tw" : "en";
+  localStorage.setItem("lang", currentLanguage);
+  if (typeof rerenderCurrentView === "function") {
+    rerenderCurrentView();
+  }
+}
+
+function initLanguage() {
+  const saved = localStorage.getItem("lang");
+  if (saved === "en" || saved === "zh_tw") {
+    currentLanguage = saved;
+  }
+  const select = document.getElementById("languageSelect");
+  if (select) {
+    select.value = currentLanguage;
+  }
+}
+

@@ -1,0 +1,32 @@
+const INVERTERS = [
+  {
+    brand: "Yaskawa",
+    series: "GA700",
+    model: "GA700",
+    type: "AC Drive",
+    power: { voltage: ["200V", "400V"], phase: "3 phase", powerRange: "0.4kW - 630kW" },
+    motorTerminals: [
+      { terminal: "U", name: { en: "Motor phase U", zh_tw: "馬達U相" } },
+      { terminal: "PE", name: { en: "Ground", zh_tw: "接地" } }
+    ],
+    parameters: [
+      { code: "A1-02", name: { en: "Control Method", zh_tw: "控制模式" }, description: { en: "Select control mode", zh_tw: "選擇變頻器控制方式" } },
+      { code: "C1-01", name: { en: "Acceleration Time", zh_tw: "加速時間" } }
+    ],
+    faultCodes: [{ code: "oC", name: { en: "Overcurrent", zh_tw: "過電流" } }]
+  },
+  {
+    brand: "TECO",
+    series: "E510",
+    model: "E510",
+    type: "AC Drive",
+    parameters: [{ code: "01-09", name: { en: "Acceleration time", zh_tw: "加速時間" } }]
+  },
+  {
+    brand: "Parker",
+    series: "6500D+",
+    model: "6500D+",
+    type: "DC Drive",
+    parameters: [{ code: "12.01", name: { en: "Motor current", zh_tw: "馬達電流" } }]
+  }
+];

@@ -1,0 +1,23 @@
+// 搜尋相關功能
+
+function searchModel(keyword) {
+  const kw = (keyword || "").trim().toLowerCase();
+  if (!kw) return [];
+  return INVERTERS.filter(inv => {
+    const model = inv.model.toLowerCase();
+    const brand = inv.brand.toLowerCase();
+    const series = (inv.series || "").toLowerCase();
+    return model.includes(kw) || brand.includes(kw) || series.includes(kw);
+  });
+}
+
+function searchParameterByCode(code) {
+  const kw = (code || "").trim().toLowerCase();
+  if (!kw) return [];
+  return INVERTERS.flatMap(inv =>
+    (inv.parameters || [])
+      .filter(p => p.code.toLowerCase() === kw)
+      .map(p => ({ inverter: inv, parameter: p }))
+  );
+}
+

@@ -1,0 +1,126 @@
+// 首頁 UI：品牌清單、型號搜尋、簡要資訊
+
+let currentInverter = null;
+
+function renderParameter(param) {
+  return `
+    <div class="param">
+      <h4>${param.code}</h4>
+      <p>${tText(param.name)}</p>
+      <small>${tText(param.description)}</small>
+    </div>
+  `;
+}
+
+function getInverterUrl(inv) {
+  const params = new URLSearchParams({ brand: inv.brand, model: inv.model });
+  return `inverter.html?${params.toString()}`;
+}
+
+function renderInverter(inv) {
+  currentInverter = inv;
+
+  let html = `
+    <div class="inv-header">
+      <div>
+        <h1 class="inv-title">${inv.brand} ${inv.model}</h1>
+        <div class="inv-series">${inv.series || ""}</div>
+      </div>
+      <div>
+        <a class="badge" href="${getInverterUrl(inv)}">
+          ${currentLanguage === "zh_tw" ? "開啟詳情頁" : "Open detail page"}
+        </a>
+      </div>
+    </div>
+  `;
+
+  if (inv.parameters && inv.parameters.length) {
+    html += `<div class="section"><h3>${currentLanguage === "zh_tw" ? "主要參數" : "Key parameters"}</h3>`;
+    html += inv.parameters.map(renderParameter).join("");
+    html += `</div>`;
+  }
+
+  if (inv.motorTerminals && inv.motorTerminals.length) {
+    html += `<div class="section"><h3>${currentLanguage === "zh_tw" ? "馬達端子" : "Motor terminals"}</h3><ul class="terminal-list">`;
+    inv.motorTerminals.forEach(t => {
+      html += `<li><strong>${t.terminal}</strong> - ${tText(t.name)}</li>`;
+    });
+    html += `</ul></div>`;
+  }
+
+  if (inv.faultCodes && inv.faultCodes.length) {
+    html += `<div class="section"><h3>${currentLanguage === "zh_tw" ? "常見故障碼" : "Fault codes"}</h3><ul class="fault-list">`;
+    inv.faultCodes.forEach(f => {
+      html += `<li><strong>${f.code}</strong> - ${tText(f.name)}</li>`;
+    });
+    html += `</ul></div>`;
+  }
+
+  document.getElementById("app").innerHTML = html;
+}
+
+function renderBrandList() {
+  const ul = document.getElementById("brandList");
+  const brands = Array.from(new Set(INVERTERS.map(inv => inv.brand)));
+  ul.innerHTML = "";
+  brands.forEach(brand => {
+    const li = document.createElement("li");
+    li.className = "brand-item";
+    li.textContent = brand;
+    li.onclick = () => {
+      renderModelList(inv => inv.brand === brand);
+    };
+    ul.appendChild(li);
+  });
+}
+
+function renderModelList(filterFn) {
+  const ul = document.getElementById("modelList");
+  const list = filterFn ? INVERTERS.filter(filterFn) : INVERTERS;
+  ul.innerHTML = "";
+  list.forEach(inv => {
+    const li = document.createElement("li");
+    li.className = "model-item";
+    li.innerHTML = `<span>${inv.brand} ${inv.model}</span><span class="muted">${inv.series || ""}</span>`;
+    li.onclick = () => renderInverter(inv);
+    ul.appendChild(li);
+  });
+}
+
+function bindIndexEvents() {
+  const searchInput = document.getElementById("modelSearch");
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      const kw = searchInput.value;
+      if (!kw) {
+        renderModelList();
+      } else {
+        const list = searchModel(kw);
+        const ul = document.getElementById("modelList");
+        ul.innerHTML = "";
+        list.forEach(inv => {
+          const li = document.createElement("li");
+          li.className = "model-item";
+          li.innerHTML = `<span>${inv.brand} ${inv.model}</span><span class="muted">${inv.series || ""}</span>`;
+          li.onclick = () => renderInverter(inv);
+          ul.appendChild(li);
+        });
+      }
+    });
+  }
+}
+
+function rerenderCurrentView() {
+  if (currentInverter) renderInverter(currentInverter);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initLanguage();
+  renderBrandList();
+  renderModelList();
+  bindIndexEvents();
+  if (INVERTERS.length) {
+    renderInverter(INVERTERS[0]);
+  }
+});
+

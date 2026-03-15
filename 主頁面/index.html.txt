@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工業變頻器參考手冊</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-brand">
+      <span class="brand-title">工業變頻器參考手冊</span>
+      <span class="brand-subtitle">TECO・Yaskawa・Parker</span>
+    </div>
+    <div class="header-controls">
+      <label for="languageSelect" class="language-label">語言</label>
+      <select id="languageSelect" class="language-select" onchange="setLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="zh_tw" selected>繁體中文</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section>
+        <h2>製造商</h2>
+        <ul id="brandList" class="brand-list"></ul>
+      </section>
+      <section>
+        <h2>型號搜尋</h2>
+        <input
+          id="modelSearch"
+          type="text"
+          class="search-input"
+          placeholder="輸入型號或系列關鍵字…"
+        />
+        <ul id="modelList" class="model-list"></ul>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="app" class="app-panel">
+        <!-- 由 JS 動態產生內容 -->
+      </div>
+    </section>
+  </main>
+
+  <script src="js/inverters-data.js"></script>
+  <script src="js/language.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
